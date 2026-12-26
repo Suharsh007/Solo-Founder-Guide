@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* ---- Design tokens (§2.1) - exposed to Tailwind as colors / fonts ---- */
+@theme {
+  --color-bg: #faf7f2;
+  --color-card: #ffffff;
+  --color-ink: #141414;
+  --color-ink-soft: #55504a;
+  --color-ink-faint: #9b958c;
+  --color-accent: #b4552d;
+  --color-accent-soft: #f0e4db;
+  --color-line: #e8e2d9;
+  --color-good: #4a7a5c;
+  --color-bad: #a83a2e;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink-soft);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* All money values use tabular figures to avoid width jitter. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Custom slider styling (§7.2 / §5.1) - thin track, accent circular thumb. */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  background: var(--color-line);
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  border: none;
+  margin-top: -7px; /* optically center on 2px track */
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+.slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+.slider::-webkit-slider-runnable-track {
+  height: 2px;
+}
+.slider::-moz-range-track {
+  height: 2px;
+  background: var(--color-line);
+}
+/* Large touch target for mobile (§12: slider thumbs >= 44px). */
+.slider:active {
+  cursor: grabbing;
+}
+@media (max-width: 768px) {
+  .slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    margin-top: -11px;
+  }
+  .slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

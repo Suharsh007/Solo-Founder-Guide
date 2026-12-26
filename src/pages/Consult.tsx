@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import { PageShell } from "../components/layout/PageShell";
 import { ConsultBand } from "../components/home/ConsultBand";
-import { config } from "../config";
 
 export function Consult() {
   return (

@@ -34,10 +34,10 @@ export const PHASES: Phase[] = [
     exit: "Exit: storefront can take a payment.",
     milestones: [
       { text: "Write the one-line positioning statement", to: "/topics/branding" },
-      { text: "Design the packaging stack on a ₹5,000 budget", to: "/topics/branding" },
+      { text: "Design the packaging on a ₹5,000 budget", to: "/topics/branding" },
       { text: "Set up the storefront + Razorpay", to: "/tools" },
       { text: "Place the first small stock order against the sample", to: "/topics/sourcing" },
-      { text: "Write the fulfilment runbook (dispatch, returns, packaging)", to: "/topics/automation" },
+      { text: "Write the fulfilment flows (dispatch, returns, packaging)", to: "/topics/automation" },
     ],
   },
   {

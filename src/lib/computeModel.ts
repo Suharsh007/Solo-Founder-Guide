@@ -85,28 +85,26 @@ export function verdict(m: Model, i: Inputs): string {
 
   const cacBit =
     m.cacHeadroomPct >= 0
-      ? `Your CAC of ₹${cac.toLocaleString("en-IN")} is ${Math.round(
+      ? `Your ad cost of ₹${cac.toLocaleString("en-IN")} is ${Math.round(
           (1 - m.cacHeadroomPct / 100) * 100,
-        )}% of the safe zone of ₹${safe.toLocaleString("en-IN")}.`
-      : `Your CAC of ₹${cac.toLocaleString("en-IN")} is ${cacPctOff}% above the safe zone of ₹${safe.toLocaleString("en-IN")}.`;
+        )}% of the safe line of ₹${safe.toLocaleString("en-IN")}.`
+      : `Your ad cost of ₹${cac.toLocaleString("en-IN")} is ${cacPctOff}% above the safe line of ₹${safe.toLocaleString("en-IN")}.`;
 
   const state = verdictState(m);
   if (state === "loss") {
-    return `Every order loses ₹${Math.abs(ppo).toLocaleString("en-IN")}. ${cacBit} At ${i.monthlyOrders.toLocaleString("en-IN")} orders/month you'd run a ₹${monthly.toLocaleString(
+    return `Every order loses ₹${Math.abs(ppo).toLocaleString("en-IN")}. ${cacBit} At ${i.monthlyOrders.toLocaleString("en-IN")} orders a month, that's a ₹${monthly.toLocaleString(
       "en-IN",
-    )} monthly loss - raise AOV or cut CAC before ordering more stock.`;
+    )} loss. Raise the AOV or cut the ad cost before you order more stock.`;
   }
   if (state === "zero") {
-    return `Every order is roughly flat at ₹${ppo.toLocaleString(
+    return `Every order is roughly flat after everything. ${cacBit} At ${i.monthlyOrders.toLocaleString(
       "en-IN",
-    )} after everything. ${cacBit} At ${i.monthlyOrders.toLocaleString(
-      "en-IN",
-    )} orders/month you're breakeven - move one lever before scaling spend.`;
+    )} orders a month, you're breakeven. Move one thing before you scale the spend.`;
   }
   const be = m.breakevenOrders?.toLocaleString("en-IN") ?? "-";
   return `Every order nets ₹${ppo.toLocaleString("en-IN")}. ${cacBit} At ${i.monthlyOrders.toLocaleString(
     "en-IN",
-  )} orders/month you'd clear ₹${monthly.toLocaleString(
+  )} orders a month, that's ₹${monthly.toLocaleString(
     "en-IN",
-  )} a month - you breakeven at ${be} orders.`;
+  )} a month. You break even at ${be} orders.`;
 }

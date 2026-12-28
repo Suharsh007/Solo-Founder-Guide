@@ -4,7 +4,6 @@ import { Folio, Hairline } from "../components/ui/Folio";
 import { Reveal } from "../components/ui/Reveal";
 import { StatBand } from "../components/ui/StatBand";
 import { ExpandableCard } from "../components/ui/ExpandableCard";
-import { PullQuote } from "../components/ui/PullQuote";
 import { ProductSilhouette } from "../components/home/ProductSilhouette";
 import { CASE_STUDIES } from "../data/caseStudies";
 
@@ -88,8 +87,7 @@ function StudyCard({ study }: { study: (typeof CASE_STUDIES)[number] }) {
               <h3 className="font-display text-lg font-medium text-ink">
                 {ch.heading}
               </h3>
-              <p className="mt-2 text-[15px] leading-7 text-ink-soft">{ch.body}</p>
-              {ch.quote && <PullQuote>{ch.quote}</PullQuote>}
+              <p className="mt-2 whitespace-pre-line text-[15px] leading-7 text-ink-soft">{ch.body}</p>
             </div>
           ))}
 

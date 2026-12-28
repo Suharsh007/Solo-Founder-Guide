@@ -2,7 +2,6 @@ import { Link, useParams } from "react-router-dom";
 import { PageShell } from "../components/layout/PageShell";
 import { Folio, Hairline } from "../components/ui/Folio";
 import { Reveal } from "../components/ui/Reveal";
-import { PullQuote } from "../components/ui/PullQuote";
 import { Diagram } from "../components/ui/Diagram";
 import { ExpandableCard } from "../components/ui/ExpandableCard";
 import { getTopic, topicOrder } from "../data/topics";
@@ -35,7 +34,7 @@ export function Topic() {
           <h1 className="font-display text-4xl font-medium leading-tight text-ink md:text-5xl">
             {topic.headline}
           </h1>
-          <p className="mt-6 text-ink-soft">{topic.intro}</p>
+          <p className="mt-6 whitespace-pre-line text-ink-soft">{topic.intro}</p>
         </Reveal>
       </section>
 
@@ -55,13 +54,8 @@ export function Topic() {
           <div key={i}>
             <Reveal>
               <h2 className="font-display text-2xl font-medium text-ink">{sec.heading}</h2>
-              <p className="mt-4 text-[17px] leading-[1.7] text-ink-soft">{sec.body}</p>
+              <p className="mt-4 whitespace-pre-line text-[17px] leading-[1.7] text-ink-soft">{sec.body}</p>
             </Reveal>
-            {i === Math.floor(topic.playbook.length / 2) && (
-              <div className="my-8">
-                <PullQuote>{topic.pullQuote}</PullQuote>
-              </div>
-            )}
             {i < topic.playbook.length - 1 && <Hairline className="my-10" />}
           </div>
         ))}
@@ -93,10 +87,9 @@ export function Topic() {
               summary={
                 <div>
                   <p className="font-display text-xl font-medium text-ink">{g.title}</p>
-                  <p className="mt-1 text-sm text-ink-soft">{g.oneLiner}</p>
                 </div>
               }
-              detail={<p className="text-[15px] leading-[1.7] text-ink-soft">{g.body}</p>}
+              detail={<p className="whitespace-pre-line text-[15px] leading-[1.7] text-ink-soft">{g.body}</p>}
             />
           ))}
         </div>

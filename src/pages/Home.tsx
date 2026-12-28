@@ -31,7 +31,7 @@ export function Home() {
     <PageShell>
       {/* 1 - Hero */}
       <section className="pt-24 pb-16 md:pt-40 md:pb-24">
-        <Folio label="The Solo D2C Project" />
+        <Folio label="Solo Founder Guide" />
         <h1 className="font-display text-[44px] font-medium leading-[1.04] text-ink md:text-[64px]">
           {words.map((w, i) => (
             <span key={i} className="mr-2 inline-block">

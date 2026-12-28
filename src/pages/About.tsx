@@ -16,7 +16,7 @@ export function About() {
           knowledge platform for running a one-person direct-to-consumer
           business in India. It is not a course, not a SaaS tool, and not a
           blog dump. Every page exists so a solo founder can make a better
-          business decision today - the numbers, the sourcing playbook, the
+          business decision today - the numbers, the sourcing process, the
           automation, without the VC deck.
         </p>
         <p className="mt-5 text-ink-soft">

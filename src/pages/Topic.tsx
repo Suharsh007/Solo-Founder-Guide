@@ -49,7 +49,7 @@ export function Topic() {
 
       {/* Playbook */}
       <section className="mt-16">
-        <Folio label="The playbook" />
+        <Folio label="The working" />
         {topic.playbook.map((sec, i) => (
           <div key={i}>
             <Reveal>

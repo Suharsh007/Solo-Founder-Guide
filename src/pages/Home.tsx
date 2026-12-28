@@ -52,8 +52,8 @@ export function Home() {
         </h1>
         <Reveal delay={0.3}>
           <p className="mt-6 max-w-[720px] text-lg leading-8 text-ink-soft">
-            The complete playbook for running a direct-to-consumer business in
-            India as one person - the product math, the sourcing playbook, and
+            The complete guide to running a direct-to-consumer business in
+            India as one person - the product math, the sourcing process, and
             the automation that carries you.
           </p>
         </Reveal>
